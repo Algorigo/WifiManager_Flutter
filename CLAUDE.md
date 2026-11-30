@@ -48,12 +48,11 @@ The Dart layering follows `plugin_platform_interface`: the static `WifiManagerPl
 
 - **Android:** `com.algorigo.library:algorigoutil:1.5.0` (provides `com.algorigo.library.rx.RxWifiManager`), RxJava 3.1.12 and RxAndroid 3. Only `google()` and `mavenCentral()` are declared. The manifest adds `ACCESS_FINE_LOCATION`/`ACCESS_COARSE_LOCATION`. compileSdk 37, minSdk 24, AGP 9.0.1, Kotlin 2.3.20.
 - **iOS:**
-  - `ios/wifi_manager_plugin/Package.swift` is the live build (SPM, iOS 13.0, RxSwift + RxCocoa ≥ 6.10.2). The example uses SPM with no Podfile.
-  - `ios/wifi_manager_plugin.podspec` is stale (version 2.2.0, iOS 9.0, RxSwift ~> 6.9.0) and its `source_files = 'Classes/**/*'` matches nothing, so a CocoaPods build compiles no Swift.
-- **macOS:** has a valid Package.swift and podspec, but only implements `getPlatformVersion`.
+  - `ios/wifi_manager_plugin/Package.swift` is the live build (SPM, iOS 13.0, RxSwift + RxCocoa ≥ 6.10.2). The example uses SPM.
+- **macOS:** uses Package.swift, but only implements `getPlatformVersion`.
 - **Host app on iOS:**
   - Entitlements `com.apple.developer.networking.HotspotConfiguration` and `com.apple.developer.networking.wifi-info` (see `example/ios/Runner/Runner.entitlements`), plus `NSLocationWhenInUseUsageDescription`.
-  - `permission_handler` compiles its location handler only when the host app enables `PERMISSION_LOCATION` (see permission_handler's iOS setup). The podspec's `-DPERMISSION_LOCATION=1` applies only to this pod, and the example's Xcode project at HEAD does not define it.
+  - With SwiftPM, `permission_handler_apple` uses the host's location usage descriptions to select its location permission handlers.
 
 ## Conventions
 
